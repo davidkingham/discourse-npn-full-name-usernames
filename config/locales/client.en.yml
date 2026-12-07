@@ -1,0 +1,6 @@
+en:
+  js:
+    npn_photo_nudge:
+      message: "Add a profile photo so other members can recognize you in posts and @mentions."
+      add_photo: "Add a photo"
+      dismiss: "Not now"

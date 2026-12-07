@@ -1,0 +1,8 @@
+en:
+  site_settings:
+    npn_full_name_usernames_enabled: "Give new Memberful (DiscourseConnect) members a First_Last username built from their full name."
+    npn_username_follows_name_changes: "When a member's name changes in Memberful, update their username to match. Only applies if their username was built from their old name."
+    npn_mention_avatars_enabled: "Show the member's avatar inside @mentions in posts."
+    npn_mention_show_full_name: "Show the member's full name in @mentions instead of @username. The username still shows when you hover."
+    npn_photo_nudge_enabled: "Show a banner asking members with a letter avatar to add a profile photo."
+    npn_photo_nudge_snooze_days: "How many days the profile photo banner stays hidden after a member closes it."

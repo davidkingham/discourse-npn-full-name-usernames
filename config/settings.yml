@@ -1,0 +1,18 @@
+plugins:
+  npn_full_name_usernames_enabled:
+    default: true
+  npn_username_follows_name_changes:
+    default: true
+  npn_mention_avatars_enabled:
+    default: true
+    client: true
+  npn_mention_show_full_name:
+    default: false
+    client: true
+  npn_photo_nudge_enabled:
+    default: true
+    client: true
+  npn_photo_nudge_snooze_days:
+    default: 30
+    min: 1
+    client: true
