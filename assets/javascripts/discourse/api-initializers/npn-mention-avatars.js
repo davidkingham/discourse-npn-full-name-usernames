@@ -12,14 +12,13 @@ function decorateMention(mention, user, showFullName) {
     return;
   }
 
-  const img = document.createElement("img");
-  img.className = `avatar ${AVATAR_CLASS}`;
-  img.src = avatarSrc(user.avatar_template);
-  img.width = 20;
-  img.height = 20;
-  img.alt = "";
-  img.loading = "lazy";
-  mention.prepend(img);
+  // A span with a background image, not an <img>, so the theme's rules for
+  // images in posts (padding, lightbox, max-width) don't apply to it.
+  const avatar = document.createElement("span");
+  avatar.className = AVATAR_CLASS;
+  avatar.setAttribute("aria-hidden", "true");
+  avatar.style.backgroundImage = `url("${avatarSrc(user.avatar_template)}")`;
+  mention.prepend(avatar);
   mention.classList.add("npn-mention");
 
   if (showFullName && user.name) {

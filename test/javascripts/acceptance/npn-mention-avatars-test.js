@@ -28,7 +28,7 @@ acceptance("NPN mention avatars", function (needs) {
   test("adds the avatar and keeps the username", async function (assert) {
     await visit("/t/internationalization-localization/280");
 
-    assert.dom("a.mention.npn-mention img.npn-mention-avatar").exists();
+    assert.dom("a.mention.npn-mention span.npn-mention-avatar").exists();
     assert.dom("a.mention.npn-mention").includesText("@David_Kingham");
   });
 });
