@@ -11,7 +11,7 @@ RSpec.describe DiscourseConnect do
   end
 
   def sso_for(external_id:, username:, name:, email:)
-    sso = DiscourseConnect.new(secure_session: {})
+    sso = DiscourseConnect.new(server_session: ServerSession.new("npn-spec"))
     sso.external_id = external_id
     sso.username = username
     sso.name = name
@@ -103,7 +103,7 @@ RSpec.describe DiscourseConnect, "#change_external_attributes_and_override" do
   end
 
   def login(external_id:, name:, username: "Sarah", email: "s@example.com")
-    sso = DiscourseConnect.new(secure_session: {})
+    sso = DiscourseConnect.new(server_session: ServerSession.new("npn-spec"))
     sso.external_id = external_id
     sso.username = username
     sso.name = name
