@@ -59,7 +59,9 @@ export default apiInitializer((api) => {
         }
         const href = getURL(`/u/${user.username.toLowerCase()}`);
         mentions
-          .filter((m) => m.getAttribute("href") === href)
+          // Compare without case: when Discourse renames a member, it writes
+          // the new username into old mentions with its capitals intact.
+          .filter((m) => m.getAttribute("href")?.toLowerCase() === href)
           .forEach((m) =>
             decorateMention(m, user, siteSettings.npn_mention_show_full_name)
           );

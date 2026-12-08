@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 # name: discourse-npn-full-name-usernames
 # about: First_Last usernames for Memberful members, avatars in @mentions, and a profile photo nudge
-# version: 0.3.1
+# version: 0.3.2
 # authors: David Kingham
 # url: https://github.com/davidkingham/discourse-npn-full-name-usernames
 
