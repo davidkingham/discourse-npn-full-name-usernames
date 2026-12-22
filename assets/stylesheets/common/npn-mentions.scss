@@ -28,3 +28,8 @@
     flex: 1 1 20em;
   }
 }
+
+// One request at a time: wait while discourse-npn-locations asks for a place.
+body:has(.set-location-prompt) .npn-photo-nudge {
+  display: none;
+}
