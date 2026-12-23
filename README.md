@@ -26,6 +26,8 @@ If a member changes their name in Memberful, say after a marriage, their usernam
 
 Members who still have a letter avatar see a small banner at the top of the forum asking them to add a profile photo, with a button to their account settings. "Not now" hides it for 30 days. It disappears for good once they upload a photo.
 
+The banner stays off the Post page (`/submit`). With discourse-npn-locations installed, a member who has neither a place nor a photo is asked for one of them at a time. The two banners take turns, four days each, and when one is answered or closed the other shows.
+
 - `npn photo nudge enabled` (on by default) turns it on or off.
 - `npn photo nudge snooze days` sets how long "Not now" hides it.
 - To change the wording, search for `npn_photo_nudge` in Admin > Customize > Text.

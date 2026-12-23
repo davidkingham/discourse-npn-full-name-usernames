@@ -28,3 +28,10 @@
     flex: 1 1 20em;
   }
 }
+
+// One request at a time. discourse-npn-locations asks for a place in the same
+// spot, and marks that banner with `--yields` when it's the photo's turn.
+body:has(.set-location-prompt:not(.--yields)) .npn-photo-nudge,
+body:has(.npn-photo-nudge) .set-location-prompt.--yields {
+  display: none;
+}

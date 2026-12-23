@@ -25,15 +25,18 @@ export default class NpnPhotoNudge extends Component {
     return getURL(`/u/${this.currentUser.username_lower}/preferences/account`);
   }
 
-  get onPreferencesPage() {
-    return this.router.currentRouteName?.startsWith("preferences");
+  // Preferences is where the photo is added. The Post page (`submit`, in
+  // discourse-npn-submissions) starts with its form.
+  get onQuietPage() {
+    const route = this.router.currentRouteName;
+    return route === "submit" || route?.startsWith("preferences");
   }
 
   get shouldShow() {
     if (!this.siteSettings.npn_photo_nudge_enabled || !this.currentUser) {
       return false;
     }
-    if (!hasLetterAvatar(this.currentUser) || this.onPreferencesPage) {
+    if (!hasLetterAvatar(this.currentUser) || this.onQuietPage) {
       return false;
     }
     const snoozeMs = this.siteSettings.npn_photo_nudge_snooze_days * DAY_MS;
