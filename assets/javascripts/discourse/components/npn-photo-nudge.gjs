@@ -8,6 +8,11 @@ import { i18n } from "discourse-i18n";
 
 const STORE_KEY = "npn_photo_nudge_dismissed_at";
 const DAY_MS = 24 * 60 * 60 * 1000;
+// Discussions, so a member sees the photograph they just posted, and pages that
+// ask for a photo or a place themselves or start with a form. `setup` and
+// `submit` come from discourse-npn-submissions. Keep the same list in the place
+// banner of discourse-npn-locations, or it takes this one's place on these pages.
+const QUIET_PAGES = ["preferences", "setup", "submit", "topic"];
 
 export function hasLetterAvatar(user) {
   return !!user?.avatar_template?.includes("letter_avatar");
@@ -25,11 +30,8 @@ export default class NpnPhotoNudge extends Component {
     return getURL(`/u/${this.currentUser.username_lower}/preferences/account`);
   }
 
-  // Preferences is where the photo is added. The Post page (`submit`, in
-  // discourse-npn-submissions) starts with its form.
   get onQuietPage() {
-    const route = this.router.currentRouteName;
-    return route === "submit" || route?.startsWith("preferences");
+    return QUIET_PAGES.includes(this.router.currentRouteName?.split(".")[0]);
   }
 
   get shouldShow() {

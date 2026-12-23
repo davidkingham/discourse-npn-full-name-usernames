@@ -16,15 +16,23 @@ module("Integration | Component | NpnPhotoNudge", function (hooks) {
     this.router = getOwner(this).lookup("service:router");
   });
 
-  test("shows in a topic list but not on the Post page", async function (assert) {
+  test("shows in a topic list, but not in discussions or on pages with a form", async function (assert) {
     const route = sinon.stub(this.router, "currentRouteName");
 
     route.value("discovery.latest");
     await render(<template><NpnPhotoNudge /></template>);
     assert.dom(".npn-photo-nudge").exists();
 
-    route.value("submit");
-    await render(<template><NpnPhotoNudge /></template>);
-    assert.dom(".npn-photo-nudge").doesNotExist();
+    for (const name of [
+      "topic.fromParams",
+      "topic.fromParamsNear",
+      "setup",
+      "submit",
+      "preferences.account",
+    ]) {
+      route.value(name);
+      await render(<template><NpnPhotoNudge /></template>);
+      assert.dom(".npn-photo-nudge").doesNotExist(name);
+    }
   });
 });

@@ -18,6 +18,21 @@ acceptance("NPN photo nudge, letter avatar", function (needs) {
     await click(".npn-photo-nudge__dismiss");
     assert.dom(".npn-photo-nudge").doesNotExist();
   });
+
+  test("leaves a discussion alone and is back on the list", async function (assert) {
+    await visit("/latest");
+    assert.dom(".npn-photo-nudge").exists("on the list");
+
+    await visit("/t/internationalization-localization/280");
+    assert.dom("#topic-title").exists();
+    assert.dom(".npn-photo-nudge").doesNotExist("in the discussion");
+
+    await visit("/t/internationalization-localization/280/2");
+    assert.dom(".npn-photo-nudge").doesNotExist("at a reply");
+
+    await visit("/latest");
+    assert.dom(".npn-photo-nudge").exists("back on the list");
+  });
 });
 
 acceptance("NPN photo nudge, real photo", function (needs) {
